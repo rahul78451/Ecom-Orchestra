@@ -37,27 +37,85 @@ Running an online store means doing several different jobs for every product. **
 
 ## 🧠 How the Agents Work Together
 
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=500&size=18&pause=1200&color=3FC6F0&center=true&vCenter=true&width=680&lines=1.+Reviews+scans+feedback+%26+safety+flags;2.+Prices+calculates+margin+%26+competitor+fit;3.+SEO+Copy+writes+title%2C+bullets+%26+tags;4.+Marketing+negotiates+discounts+%26+drafts+ads" alt="Agent Pipeline Animation" />
+</div>
+
+Each specialist agent has **one clear job**, **its own context**, and **real-time handoffs**. Instead of one overloaded prompt, the agents communicate on a shared message bus and stream every thought and message live to your browser via **Server-Sent Events (SSE)**.
+
+### Real-Time Collaboration Sequence
+
 ```mermaid
-flowchart LR
-    U["Seller Input (Product, Cost, Competitors, Reviews)"] --> R["1. Review Analysis"]
-    U --> P["2. Pricing Strategy"]
-    R -->|Praise, Complaints & Safety| P
-    R -->|Customer Wording| S["3. SEO Product Copy"]
-    P -->|Approved Price & Margin| S
-    S -->|Title, Bullets & Tags| M["4. Marketing Campaign"]
-    M <-->|Discount Check| P
-    R & P & S & M --> G["Python Code Guardrails"]
-    G --> UI["Live Dashboard & Word (.doc) Export"]
+sequenceDiagram
+    autonumber
+    actor Seller
+    participant UI as Live Dashboard (SSE)
+    participant R as ★ Reviews Agent
+    participant P as ₹ Prices Agent
+    participant S as ¶ SEO Copy Agent
+    participant M as ↗ Marketing Agent
+    participant G as 🛡️ Python Guardrails
+
+    Seller->>UI: Submit product, cost, competitors & reviews
+    UI->>R: Analyze customer reviews
+    R-->>UI: Stream praise, complaints & safety status
+    R->>P: Hand off customer value & sentiment
+    P->>G: Check minimum 15% margin after 12% fees
+    G-->>P: Margin verified ✅
+    P-->>UI: Stream recommended price (₹) & discount room
+    R->>S: Hand off real customer wording
+    P->>S: Hand off approved price
+    S->>G: Validate title (≤80 chars) & bullet count
+    S-->>UI: Stream SEO title, 5 bullets, description & tags
+    S->>M: Hand off product listing
+    M->>P: Ask: Can we offer a launch discount?
+    P-->>M: Reply with exact margin-safe discount room
+    M->>G: Scan for risky claims & ad length limits
+    M-->>UI: Stream email, social post & ad headline
+    UI-->>Seller: Ready to Approve & Export (.doc)
 ```
 
-### The Four Specialist Agents
+### Detailed Agent Breakdown
 
-| # | Agent | Role | Output |
-|---|---|---|---|
-| **#1** | **Review Analysis** | Reads customer reviews, groups praise & complaints, and flags potential safety issues. | Praise list, complaints list, safety flag |
-| **#2** | **Pricing Strategy** | Suggests a competitive price from demand, competitor prices, and seller cost. | Recommended price (₹), margin %, discount room |
-| **#3** | **SEO Product Copy** | Writes the product title, 5 bullet points, description, and search tags using real customer wording. | Title (≤80 chars), bullets, description, tags |
-| **#4** | **Marketing Campaign** | Turns the listing and customer insights into email, social, and ad copy within channel limits. | Email subject & body, social post, ad headline |
+<details open>
+<summary><strong>#1 ★ Review Analysis Agent</strong> — Customer Sentiment & Safety Scanner</summary>
+
+- **Receives:** Raw customer reviews (pasted text or uploaded CSV).
+- **Does:** Separates genuine praise from recurring complaints and counts how many reviews mention each issue.
+- **Passes on:** Real customer phrasing to **SEO Copy** and value perception to **Prices**.
+- **Code Guardrail:** Python scans every review for safety-hazard keywords so no safety issue is ever missed.
+
+</details>
+
+<details open>
+<summary><strong>#2 ₹ Pricing Strategy Agent</strong> — Margin-Safe Price Optimizer</summary>
+
+- **Receives:** Seller cost, competitor prices, and customer sentiment from **Reviews**.
+- **Does:** Recommends an optimal selling price (₹) and explains how much room exists for a promotional discount.
+- **Passes on:** Approved price and margin room to **SEO Copy** and **Marketing**.
+- **Code Guardrail:** Python enforces a strict **minimum 15% margin after 12% platform fees**.
+
+</details>
+
+<details open>
+<summary><strong>#3 ¶ SEO Product Copy Agent</strong> — Conversion-Focused Listing Writer</summary>
+
+- **Receives:** Product features, customer wording from **Reviews**, and price from **Prices**.
+- **Does:** Crafts a scannable product title, 5 benefit-driven bullet points, a full description, and high-intent search tags.
+- **Passes on:** The complete listing to **Marketing** so campaigns match the product page.
+- **Code Guardrail:** Python validates title length (`≤ 80` characters) and listing structure.
+
+</details>
+
+<details open>
+<summary><strong>#4 ↗ Marketing Campaign Agent</strong> — Multi-Channel Campaign Drafter</summary>
+
+- **Receives:** The finished listing from **SEO Copy** and discount rules from **Prices**.
+- **Does:** Coordinates with **Prices** on whether a discount is safe, then drafts an email subject & body, a social media post, and a short ad headline.
+- **Passes on:** Final campaign drafts to the **Live Dashboard** for seller approval.
+- **Code Guardrail:** Python checks ad headline length (`≤ 30` characters) and scans for risky or unverified claims.
+
+</details>
 
 ---
 
