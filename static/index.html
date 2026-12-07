@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcomOrchestra</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel='stylesheet' href='/static/styles.css'>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><i><b style="width:17px"></b><b style="width:22px"></b><b style="width:14px"></b></i>EcomOrchestra</div>
+    <div class="status"><span class="dot"></span>4 agents · live Gemini · <span id="runs">0 runs today</span></div>
+  </header>
+
+  <h1>Run the agents on <span>your product</span></h1>
+  <p class="sub">Four AI agents talk to each other, argue over the price, and hand you a ready-to-review listing and campaign. Nothing goes live until you approve it.</p>
+
+  <div class="card form">
+    <div>
+      <div class="two"><div><label for="name">Product</label><input id="name"></div><div><label for="cost">Your cost (₹)</label><input id="cost" type="number" min="1"></div></div>
+      <label for="feat">Features (comma separated)</label><input id="feat">
+      <label for="comp">Competitor prices (₹, comma separated)</label><input id="comp">
+    </div>
+    <div>
+      <label for="rev">Customer reviews (one per line)</label><textarea id="rev"></textarea>
+      <div class="bar"><button class="btn" id="go">Run the agents</button>
+        <label class="file">or upload reviews (.txt or .csv) <input id="file" type="file" accept=".txt,.csv" style="display:none"><span class="ghost" id="pick" role="button" tabindex="0">Choose file</span></label></div>
+      <div id="err"></div>
+    </div>
+  </div>
+
+  <div class="live">
+    <div><h2>The four agents</h2><svg id="hub" viewBox="0 0 600 460" role="img" aria-label="Four agents exchanging messages"></svg><div class="chips" id="checks"></div></div>
+    <div><h2>What they are saying</h2><div id="log"><span class="note">Press “Run the agents”. Real messages appear here as the agents send them.</span></div></div>
+  </div>
+
+  <section class="sec" id="out" hidden>
+    <h2>Results, ready for your review</h2>
+    <div class="stats" id="stats"></div>
+    <div class="res" id="res"></div>
+    <div class="bar"><button class="btn" id="dl">Download report (.doc)</button><span class="note">Drafts only. “Approve” marks your decision in this report. Nothing is published, repriced or sent.</span></div>
+  </section>
+  <section class="sec">
+    <h2>How the agents work together</h2>
+    <p class="sub">Four specialists collaborate in real time. Each one shares its findings and nothing goes live without your approval.</p>
+    <div class="pipe">
+      <div class="pipe-list">
+        <div class="pipe-item hi">
+          <div class="pipe-num">#1</div>
+          <div class="pipe-ic" style="background:#3fc6f0">★</div>
+          <div class="pipe-body">
+            <div class="pipe-top"><strong>Review analysis</strong><span>Ready</span></div>
+            <p>Reads customer reviews, groups praise and complaints, and flags anything that sounds like a safety problem.</p>
+          </div>
+        </div>
+        <div class="pipe-item hi">
+          <div class="pipe-num">#2</div>
+          <div class="pipe-ic" style="background:#3ddc97">₹</div>
+          <div class="pipe-body">
+            <div class="pipe-top"><strong>Pricing strategy</strong><span>Ready</span></div>
+            <p>Suggests a price from competitor prices, demand, and seller cost, then checks the minimum margin in code.</p>
+          </div>
+        </div>
+        <div class="pipe-item">
+          <div class="pipe-num">#3</div>
+          <div class="pipe-ic" style="background:#9b7bff">¶</div>
+          <div class="pipe-body">
+            <div class="pipe-top"><strong>SEO product copy</strong><span>Ready</span></div>
+            <p>Writes the title, five bullet points, description, and search tags using customer feedback and the approved price.</p>
+          </div>
+        </div>
+        <div class="pipe-item">
+          <div class="pipe-num">#4</div>
+          <div class="pipe-ic" style="background:#ff8a4c">↗</div>
+          <div class="pipe-body">
+            <div class="pipe-top"><strong>Marketing campaign</strong><span>Ready</span></div>
+            <p>Turns the listing and real customer wording into email, social, and ad copy within channel character limits.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pipe-side">
+        <div>
+          <h3>Pipeline order</h3>
+          <ol class="pipe-order">
+            <li>Review analysis</li>
+            <li>Pricing strategy</li>
+            <li>SEO product copy</li>
+            <li>Marketing campaign</li>
+          </ol>
+        </div>
+        <div class="pipe-note">
+          <strong>Safety rules stay in code.</strong> Minimum margin, safety-review flags, listing length checks, and risky-claim scans run in Python, not in the model.
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <h2>What EcomOrchestra does, in plain terms</h2>
+    <p class="sub">Running an online store means doing several different jobs for every product. This project gives each job to its own AI agent and connects them with code guardrails.</p>
+    <div class="info-grid">
+      <div class="info-card hi">
+        <h3>One job per agent</h3>
+        <p>A single AI asked to do everything gets overloaded and hard to debug. Here each agent has one role—Reviews, Prices, SEO copy, or Marketing—so a bad result points to one place.</p>
+      </div>
+      <div class="info-card">
+        <h3>Handoffs carry context</h3>
+        <p>Agents pass structured notes to each other in real time. Pricing reads customer feedback, SEO copy reads reviews and price, and Marketing coordinates on discounts—nothing is retyped by hand.</p>
+      </div>
+      <div class="info-card">
+        <h3>Code holds the hard rules</h3>
+        <p>The model writes and reasons. Python checks the margin floor, scans reviews for safety issues, validates listing lengths, and flags risky claims—because those must never depend on a model's mood.</p>
+      </div>
+      <div class="info-card">
+        <h3>People approve everything</h3>
+        <p>The agents only produce drafts. Prices, listings, and campaigns are presented for you to review, approve, and export to Word. Nothing is published, repriced, or sent automatically.</p>
+      </div>
+      <div class="info-card">
+        <h3>The stack</h3>
+        <p>Python, FastAPI, and Google Gemini models power the four specialist agents, with deterministic Python guardrails and a live Server-Sent Events (SSE) stream to this UI.</p>
+      </div>
+      <div class="info-card">
+        <h3>Sample &amp; custom data</h3>
+        <p>The pre-filled product is sample data so you can test right away. Paste your own product details, upload a CSV of reviews, and run the agents on your real catalog.</p>
+      </div>
+    </div>
+  </section>
+  <footer>EcomOrchestra · Gemini agents on Google Cloud</footer>
+</div>
+
+<script src='/static/app.js'></script>
+</body>
+</html>
